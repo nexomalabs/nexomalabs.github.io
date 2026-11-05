@@ -30,7 +30,7 @@ On-device pose detection needs a native model that is only present in a developm
 
 ## How much history is kept?
 
-Session totals, records and streaks are kept indefinitely — losing training history is the most common complaint about apps in this category and Hundy does not do it. Per-rep form detail is much larger, so it is kept for a window you choose in Settings, twelve weeks by default.
+Session totals, records and streaks are kept indefinitely — losing training history is the most common complaint about apps in this category and Hundy does not do it. Progress shows your latest workouts, and History, one tap away, every workout you have done. Per-rep form detail is much larger, so it is kept for a window you choose in Settings, twelve weeks by default.
 
 ## Why did I not get a reminder today?
 
