@@ -264,6 +264,47 @@ p{margin:0}
   font-size:.8rem;color:var(--text-faint);font-weight:600}
 .rail-hint svg{width:15px;height:15px}
 
+/* ── The open zero ───────────────────────────────────────────── *
+   The ring draws itself in and stops at the gap: the mark is never
+   shown closed, because the last part is yours to earn. */
+.origin{border-top:1px solid var(--hairline);overflow:hidden}
+.origin::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(38% 46% at 22% 42%,rgba(201,255,60,.08),transparent 70%);
+}
+.origin-in{position:relative;display:grid;gap:clamp(2.5rem,6vw,5rem);
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+@media (max-width:900px){.origin-in{grid-template-columns:1fr}}
+.origin-mark{margin:0;justify-self:center;width:min(100%,400px)}
+@media (max-width:900px){.origin-mark{width:min(62%,260px)}}
+.zero-ring{stroke-dasharray:1128.7 2600;stroke-dashoffset:1130}
+.origin-mark.in .zero-ring{stroke-dashoffset:0;
+  transition:stroke-dashoffset 1.9s cubic-bezier(.4,0,.2,1) .35s}
+.pull{
+  margin:2rem 0 0;padding-left:1.25rem;border-left:2px solid var(--energy);
+  font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;
+  text-wrap:balance;
+}
+.origin .then{margin-top:1rem;color:var(--text-muted)}
+.creed-head{margin-top:clamp(3.5rem,7vw,5rem);margin-bottom:1.1rem;text-align:center;
+  font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint)}
+.creed{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;
+  grid-template-columns:repeat(5,minmax(0,1fr))}
+.creed li{
+  background:var(--ink-700);border:1px solid var(--hairline);border-radius:var(--r-lg);
+  padding:1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;
+  font-weight:700;font-size:1.02rem;letter-spacing:-.015em;line-height:1.3;
+}
+.creed .n{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--energy);
+  font-variant-numeric:tabular-nums}
+.creed li:last-child{border-color:var(--energy-muted);background:var(--energy-soft)}
+@media (max-width:900px){
+  .creed{grid-template-columns:1fr}
+  .creed li{flex-direction:row;align-items:baseline;gap:1rem;padding:1rem 1.25rem}
+}
+.coda{margin:2.25rem auto 0;max-width:52ch;text-align:center;color:var(--text-faint);font-size:.95rem;
+  text-wrap:balance}
+
 /* ── Privacy panel ───────────────────────────────────────────── */
 .privacy{
   background:linear-gradient(180deg,var(--ink-800),var(--ink-900));
@@ -346,6 +387,7 @@ details .a{padding:0 1.5rem 1.4rem;color:var(--text-muted);font-size:.95rem;max-
   .reveal{opacity:1;transform:none;transition:none}
   .gate:hover,.feature:hover{transform:none}
   .pulse{animation:none !important}
+  .zero-ring,.origin-mark.in .zero-ring{stroke-dashoffset:0;transition:none}
 }
 .pulse{animation:pulse 2.6s cubic-bezier(.4,0,.6,1) infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
@@ -614,6 +656,47 @@ details .a{padding:0 1.5rem 1.4rem;color:var(--text-muted);font-size:.95rem;max-
   </div>
 </section>
 
+<!-- ── The open zero ────────────────────────────────────────── -->
+<section class="section origin" id="open-zero">
+  <div class="shell">
+    <div class="origin-in">
+      <figure class="origin-mark reveal">
+        <svg viewBox="0 0 1500 1500" role="img" aria-label="The Hundy mark: the number 100, with the second zero left open at the top right.">
+          <g transform="translate(0 -15)">
+            <rect x="168.75" y="532.5" width="112.5" height="465" rx="56.25" fill="#C9FF3C"/>
+            <circle cx="573.75" cy="765" r="232.5" fill="#C9FF3C"/>
+            <circle class="zero-ring" cx="1098.75" cy="765" r="201.75" fill="none" stroke="#C9FF3C"
+                    stroke-width="61.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="reveal d1">
+        <p class="eyebrow">The open zero</p>
+        <h2 class="h2">Start with 10.<br>Build your way to <span class="lime">100</span>.</h2>
+        <p class="lede">
+          The second zero in the Hundy mark is intentionally left open, almost as if it's waiting
+          to be completed. That's the journey: start with just 10 push-ups a day and build your way
+          up. Every day you show up and do your set, you get one step closer to closing that zero.
+        </p>
+        <p class="pull">You don't have to start strong. You just have to start.</p>
+        <p class="then">Ten push-ups today. Ten tomorrow. Consistency builds strength, discipline, and eventually 100.</p>
+      </div>
+    </div>
+
+    <h3 class="creed-head reveal">The Hundy philosophy</h3>
+    <ol class="creed reveal d1" role="list">
+      <li><span class="n" aria-hidden="true">01</span>Start with 10.</li>
+      <li><span class="n" aria-hidden="true">02</span>Show up every day.</li>
+      <li><span class="n" aria-hidden="true">03</span>Build little by little.</li>
+      <li><span class="n" aria-hidden="true">04</span>Close the zero.</li>
+      <li><span class="n" aria-hidden="true">05</span>Become 100.</li>
+    </ol>
+
+    <p class="coda reveal">That open zero isn't a design flaw. It's a symbol of potential, progress, and the goal you're working toward.</p>
+  </div>
+</section>
+
 <!-- ── Privacy ──────────────────────────────────────────────── -->
 <section class="section privacy" id="privacy">
   <div class="shell privacy-in">
@@ -753,6 +836,7 @@ details .a{padding:0 1.5rem 1.4rem;color:var(--text-muted);font-size:.95rem;max-
           <li><a href="#how">How it counts</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#screens">Screens</a></li>
+          <li><a href="#open-zero">The open zero</a></li>
           <li><a href="#privacy">Privacy</a></li>
         </ul>
       </div>
