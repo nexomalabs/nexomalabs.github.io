@@ -1015,3 +1015,9 @@ h1 {
   margin-bottom: 0.8rem;
   border-radius: 22%;
 }
+
+.product-logo.product-cover {
+  width: auto;
+  height: 64px;
+  border-radius: 3px;
+}
