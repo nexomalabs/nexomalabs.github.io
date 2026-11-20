@@ -47,7 +47,9 @@ No frameworks, no build pipeline, no runtime dependencies.
 │  ├─ style.css
 │  ├─ main.js
 │  ├─ banner.png
-│  ├─ Nexoma-logo.png       full lockup (mark + wordmark)
+│  ├─ Nexoma-logo.png       full lockup (mark + wordmark + tagline), on black
+│  ├─ Nexoma-logo.svg       the same lockup as a vector, for dark backgrounds
+│  ├─ Nexoma-logo-light.svg the same lockup as a vector, for light backgrounds
 │  ├─ logo.svg              the N mark, used in the site header
 │  └─ favicon.svg           the N mark on a dark plate
 ├─ tools/
