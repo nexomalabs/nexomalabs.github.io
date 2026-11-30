@@ -96,17 +96,12 @@ Two behaviours are carried across from the app on purpose:
 
 ## Store links
 
-The Google Play badge appears twice in `index.html`, in the hero and in the
-"Get Kidiverse" section, both linking to
-`https://play.google.com/store/apps/details?id=com.nexomalabs.kidiverse`. The
-badge is Google's official artwork, in `assets/badges/google-play.png`; do not
-recolour or crop it.
-
-The App Store is shown as "Coming soon" text, not Apple's badge, because Apple's
-badge may only link to an app that is live. When the App Store link exists, add
-Apple's official badge beside each Google Play badge, and remove the "coming
-soon" chip, the note under the Get Kidiverse badge, and the App Store line in
-the status ledger and in `FAQ.md`.
+The App Store and Google Play badges appear side by side twice in `index.html`,
+in the hero and in the "Get Kidiverse" section. They link to
+`https://apps.apple.com/us/app/kidiverse-play-with-your-body/id6819070546` and
+`https://play.google.com/store/apps/details?id=com.nexomalabs.kidiverse`. Both
+badges are the stores' official artwork, in `assets/badges/app-store.svg` and
+`assets/badges/google-play.png`; do not recolour or crop them.
 
 ## Regenerating the images
 

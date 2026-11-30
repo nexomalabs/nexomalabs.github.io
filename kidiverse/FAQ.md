@@ -12,7 +12,7 @@ There is no controller, no buttons to press during play, and nothing to read. Th
 
 ## Where can I get it?
 
-Kidiverse is free on [Google Play](https://play.google.com/store/apps/details?id=com.nexomalabs.kidiverse) for Android phones. The iPhone version is coming soon to the App Store.
+Kidiverse is free on the [App Store](https://apps.apple.com/us/app/kidiverse-play-with-your-body/id6819070546) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=com.nexomalabs.kidiverse) for Android phones.
 
 ## What do I need to set it up?
 
