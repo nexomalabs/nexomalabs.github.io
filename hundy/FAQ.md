@@ -2,11 +2,15 @@
 
 _The questions people ask about camera-based rep counting._
 
-**Last updated:** 2026-11-04
+**Last updated:** 2026-12-07
 
 ## Does Hundy record or upload video?
 
 No. Frames are analysed as they arrive and discarded immediately. No image or video is ever written to storage or sent anywhere — not even if you join the weekly challenge, which only sends your name, country and workout totals.
+
+## Does Hundy use AI?
+
+Only to see you. A pose-detection model on your phone finds your shoulders, elbows, wrists and hips in each camera frame, and Hundy counts reps from those points. Nothing is sent to an AI service. Hundy does not generate text, images, video or voices, has no chatbot, and never alters your picture.
 
 ## Do I need an account?
 

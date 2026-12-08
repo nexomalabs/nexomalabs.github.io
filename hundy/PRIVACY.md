@@ -2,7 +2,7 @@
 
 _Short, because there is very little to say._
 
-**Last updated:** 2026-11-04
+**Last updated:** 2026-12-07
 
 ## Who we are
 
@@ -19,6 +19,12 @@ The weekly challenge is optional and off until you join it. What it sends, and w
 ## Camera
 
 Hundy asks for camera access so it can watch your push-ups. Frames are analysed on the device and released immediately; no image is saved to storage, no image is transmitted, and no video is ever recorded. The analysis finds the position of your joints to count repetitions — it does not recognise faces or identify who you are. Revoking camera access in your device settings stops rep counting and nothing else.
+
+## AI and messaging
+
+The only machine learning in Hundy is the pose-detection model that finds your joints in each camera frame, and it runs entirely on your phone. Hundy has no generative AI: it does not create, edit or alter text, images, audio, video, voices or faces, and it has no chatbot.
+
+Hundy has no messaging. Players cannot send each other messages; the weekly challenge shows only display names, countries and rep totals.
 
 ## What is stored on your device
 
