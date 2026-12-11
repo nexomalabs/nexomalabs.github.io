@@ -46,7 +46,7 @@ We may remove a display name, a result or a player that breaks these rules or lo
 
 ## Acceptable use
 
-Do not use Hundy to record or analyse anyone who has not agreed to it. Do not attempt to falsify verified rep counts, in the weekly challenge or anywhere else — the entire value of a camera-verified number is that it is honest.
+Do not use Hundy to record or analyse anyone who has not agreed to it. Do not attempt to falsify verified rep counts, in the weekly challenge, in a friend challenge or anywhere else — the entire value of a camera-verified number is that it is honest. What you send with a friend challenge, and to whom, is your choice and your responsibility.
 
 ## Warranty and liability
 

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can you beat it? · Hundy push-up challenge</title>
+<meta name="description" content="A friend did their push-ups on Hundy, every rep checked by the camera. Take the challenge — Hundy is free on iPhone and Android.">
+<meta name="theme-color" content="#07090B">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hundy">
+<meta property="og:title" content="Push-up challenge: can you beat it?">
+<meta property="og:description" content="Every rep checked by the camera. No rounding up. Free on iPhone and Android.">
+<meta property="og:image" content="https://www.nexomalabs.com/hundy/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Push-up challenge: can you beat it?">
+<meta name="twitter:description" content="Every rep checked by the camera. No rounding up.">
+<meta name="twitter:image" content="https://www.nexomalabs.com/hundy/assets/og.png">
+
+<style>
+/* ───────────────────────────────────────────────────────────────
+   Hundy — friend challenge landing (nexomalabs.com/hundy/beat/)
+   A "beat my score" link from the app lands here. Everything shown
+   comes from the link itself (?n=32&from=Ahmed) and is read in the
+   browser: nothing is sent anywhere or stored.
+   Tokens mirror ../index.html and src/theme/tokens.ts.
+   ─────────────────────────────────────────────────────────────── */
+:root{
+  --ink-900:#07090B; --ink-700:#12161C; --ink-600:#191F26;
+  --text:#F4F7FA; --text-muted:#A6B1BD; --text-faint:#6C7885;
+  --energy:#C9FF3C; --energy-soft:rgba(201,255,60,.14); --energy-muted:rgba(201,255,60,.34);
+  --hairline:rgba(244,247,250,.08); --hairline-strong:rgba(244,247,250,.14);
+  --font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;background:var(--ink-900);color:var(--text);
+  font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;
+}
+body::before{
+  content:"";position:fixed;inset:-20% 0 auto;height:720px;pointer-events:none;z-index:0;
+  background:radial-gradient(56% 50% at 50% 30%,rgba(201,255,60,.12),transparent 70%);
+}
+main{
+  position:relative;z-index:1;flex:1;width:min(480px,100% - 2rem);margin:0 auto;
+  padding:clamp(2rem,7vw,4rem) 0 2.5rem;display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:1.4rem;
+}
+.brand{display:inline-flex;align-items:center;gap:.55rem;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.02em}
+.brand img{width:28px;height:28px;border-radius:8px}
+.overline{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)}
+h1{font-size:clamp(1.7rem,6vw,2.2rem);line-height:1.15;letter-spacing:-.02em;font-weight:800;overflow-wrap:anywhere}
+.number{
+  width:200px;height:200px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px solid var(--energy);background:var(--energy-soft);
+  animation:pop .42s cubic-bezier(.2,.7,.3,1.2) both;
+}
+.number strong{font-size:4.5rem;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--energy)}
+.number span{margin-top:.4rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.number{animation:none}}
+.lead{color:var(--text-muted);max-width:30rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;
+  padding:1rem 1.4rem;border-radius:999px;font:inherit;font-weight:700;font-size:1.05rem;
+  text-decoration:none;background:var(--energy);color:var(--ink-900);
+  transition:transform .2s cubic-bezier(.2,.7,.3,1);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.store:focus-visible{outline:3px solid var(--energy-muted);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.panel{
+  width:100%;padding:1.25rem;border-radius:20px;background:var(--ink-700);
+  border:1px solid var(--hairline-strong);display:flex;flex-direction:column;gap:.9rem;align-items:center;
+}
+.panel h2{font-size:1rem;font-weight:700}
+.panel p{font-size:.9rem;color:var(--text-muted)}
+.stores{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center}
+/* Official badges, unaltered, at the same height, with the clear space both stores ask for. */
+.store{display:inline-flex;border-radius:9px}
+.store img{height:48px;width:auto}
+.fine{font-size:.8rem;color:var(--text-faint)}
+.fine a{color:var(--text-muted)}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="../">
+    <img src="../assets/icon.svg" alt="" width="28" height="28">
+    Hundy
+  </a>
+
+  <p class="overline">Push-up challenge</p>
+  <h1 id="title">Can you beat it?</h1>
+
+  <div class="number" id="number" hidden aria-live="polite">
+    <strong id="reps"></strong>
+    <span>push-ups in one workout</span>
+  </div>
+
+  <p class="lead" id="lead">
+    Every rep on Hundy is checked by the camera: full depth, arms straight at the top.
+    No rounding up.
+  </p>
+
+  <a class="btn" id="open" href="pushupapp://">Take the challenge in Hundy</a>
+
+  <section class="panel" aria-labelledby="new-title">
+    <h2 id="new-title">New to Hundy? It's free.</h2>
+    <div class="stores">
+      <a class="store" id="ios" href="https://apps.apple.com/us/app/hundy-push-up-counter/id6806351924" rel="noopener">
+        <img src="../assets/badges/app-store.svg" width="120" height="40" alt="Download on the App Store">
+      </a>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.nexomalabs.hundy" rel="noopener">
+        <img src="../assets/badges/google-play.png" width="181" height="54" alt="Get it on Google Play">
+      </a>
+    </div>
+    <p>Once it's installed, come back to this page and tap <strong>Take the challenge</strong>.</p>
+  </section>
+
+  <p class="fine">
+    The number and name come from the link your friend sent. This page reads them in your
+    browser and doesn't send or keep them. <a href="../privacy">Privacy</a>
+  </p>
+</main>
+
+<script>
+/* Reads ?n=32&from=Ahmed with the same rules as the app
+   (src/domain/invite/friendChallenge.ts), so a link can't put
+   arbitrary words on this page. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var raw = (q.get('n') || '').trim();
+  var reps = /^\d{1,4}$/.test(raw) ? Number(raw) : 0;
+  if (reps < 1 || reps > 1000) reps = 0;
+
+  var RESERVED = ['hundy', 'nexoma', 'admin', 'moderator', 'support', 'official', 'staff'];
+  var BLOCKED = ['fuck', 'shit', 'cunt', 'nigger', 'nigga', 'faggot', 'whore', 'slut', 'rape', 'nazi', 'hitler'];
+  function cleanName(value) {
+    if (!value) return null;
+    var name = value.normalize('NFC').trim().replace(/\s+/g, ' ');
+    var length = Array.from(name).length;
+    if (length < 3 || length > 20) return null;
+    if (!/^[\p{L}\p{M}\p{N} ._-]+$/u.test(name)) return null;
+    var folded = name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    if (RESERVED.concat(BLOCKED).some(function (w) { return folded.indexOf(w) !== -1; })) return null;
+    return name;
+  }
+  var from = reps ? cleanName(q.get('from')) : null;
+
+  var query = reps ? 'n=' + reps + (from ? '&from=' + encodeURIComponent(from) : '') : '';
+  var path = reps ? 'beat?' + query : '';
+  var android = /Android/i.test(navigator.userAgent);
+  var play = document.getElementById('android').href;
+  // Android: one tap opens Hundy if it is installed, or Google Play if not.
+  document.getElementById('open').href = android
+    ? 'intent://' + path + '#Intent;scheme=pushupapp;package=com.nexomalabs.hundy;S.browser_fallback_url=' +
+      encodeURIComponent(play) + ';end'
+    : 'pushupapp://' + path;
+
+  // Show the store the visitor can actually use first.
+  if (android) document.getElementById('ios').before(document.getElementById('android'));
+
+  if (!reps) return;
+  document.getElementById('title').textContent = (from || 'A friend') + ' challenges you';
+  document.getElementById('reps').textContent = String(reps);
+  document.getElementById('number').hidden = false;
+  document.getElementById('lead').textContent =
+    'Do ' + (reps + 1) + ' or more push-ups in one workout to win. Hundy counts only the reps the ' +
+    'camera sees: full depth, arms straight at the top. No rounding up.';
+  document.title = (from || 'A friend') + ' challenges you to beat ' + reps + ' push-ups · Hundy';
+})();
+</script>
+</body>
+</html>

@@ -112,6 +112,18 @@ Hundy tells you on the workout summary. The usual reasons: it was a demo workout
 
 Settings → your name at the top → Leave the challenge. Everything the challenge holds about you is deleted at once. If you are offline, your phone remembers and sends the deletion the next time it can. Your workouts stay on your phone, and you can join again any time.
 
+## How do I challenge a friend?
+
+Finish a camera workout and tap Challenge a friend on the summary. Send the message to anyone, in any app. They need more push-ups in one workout than you did, counted by the camera, to beat you — and when they do, Hundy offers to send their number back to you. You do not need to join the weekly challenge for this, and neither do they.
+
+## I tapped a challenge link and Hundy did not open
+
+Install Hundy first — the page has the App Store and Google Play buttons — then go back to the message and tap the link again. On iPhone, Safari asks whether to open Hundy; tap Open. If the page says the link is broken, part of it was cut off on the way: ask your friend to send it again.
+
+## What does a challenge link share?
+
+Only the number of strict push-ups in that workout and your name, if you have one — both visible in the message before you send it. It goes only where you send it. Hundy keeps no record of challenges, and nothing about them reaches our servers.
+
 ## How do I delete everything?
 
 Settings → Data and privacy → Delete all data. It clears every workout, rep and setting from the device immediately, and if you joined the weekly challenge it deletes your challenge profile too. Deleting the app clears the device the same way, but does not reach the challenge — leave it first, or it is deleted automatically after a year without workouts. The only other place your history can exist is a device backup of your own, in your iCloud or Google account.

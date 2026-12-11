@@ -56,6 +56,12 @@ We keep as little as we can, for as short a time as we can:
 - Weekly totals and league places: 12 weeks.
 - Your challenge profile: until you leave, or 12 months after your last counted workout, whichever comes first.
 
+## Friend challenges
+
+When you challenge a friend, Hundy builds a link on your phone that contains two things: the number of strict push-ups in that workout, and your name if you have set one. You see the whole message in your phone's share sheet, and it goes only where you choose to send it. Hundy does not send it to us and keeps no record of who you challenged.
+
+The link opens a page on nexomalabs.com, which reads the number and the name in your friend's browser to show them the challenge. The page does not send them anywhere or store them. Like any website, the page is delivered by a hosting provider (GitHub Pages), which may keep standard web server logs — including the address requested, which contains the link — under its own privacy policy. When your friend takes the challenge, it is saved only on their phone.
+
 ## What is never stored
 
 No images, no video, no audio, no location, no contacts, no device identifiers and no advertising identifiers — on your device or, if you join the weekly challenge, on ours.
@@ -106,6 +112,6 @@ Settings → Data and privacy → Delete all data removes everything from the de
 
 ## If this ever changes
 
-Optional features that need a server — the weekly challenge today, and later leaderboards, cloud backup and friend challenges — are exactly that: optional, off by default, and clearly described before you turn them on. On-device rep counting will never require an account.
+Optional features that need a server — the weekly challenge today, and later leaderboards and cloud backup — are exactly that: optional, off by default, and clearly described before you turn them on. On-device rep counting will never require an account.
 
 When this policy changes, the date at the top changes with it, and material changes will be described in the app before they take effect.
