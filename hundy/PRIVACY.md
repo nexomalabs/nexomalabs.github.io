@@ -2,7 +2,7 @@
 
 _Short, because there is very little to say._
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-10
 
 ## Who we are
 
@@ -64,7 +64,7 @@ No images, no video, no audio, no location, no contacts, no device identifiers a
 
 The optional daily reminder and the optional week-end reminder are scheduled locally by your device. No push server is involved and no reminder data is sent anywhere. Hundy asks for notification permission only when you choose to turn a reminder on.
 
-The voice coach uses the text-to-speech built into your phone. The only thing Hundy hands it is the word to say — a rep number or a short cue such as "go deeper".
+The voice coach uses the text-to-speech built into your phone. The only thing Hundy hands it is the words to say — a rep number, a short cue such as "go deeper", or a setup instruction such as "come a little closer".
 
 ## Ratings
 

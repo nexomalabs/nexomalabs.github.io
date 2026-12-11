@@ -2,7 +2,7 @@
 
 _The questions people ask about camera-based rep counting._
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-10
 
 ## Does Hundy record or upload video?
 
@@ -51,6 +51,10 @@ Yes. A low, head-on placement — phone propped in front of you with the lens po
 ## Can I choose the camera angle myself?
 
 Yes. The workout screen has an Auto / Side view / Front view switch above the start button, before anything is counted. Auto is the default and is right in the ordinary case, so most people never touch it — but pinning a view is there if auto ever gets it wrong, or if you simply want to know which rules will be applied before you get into position. Your choice is remembered, and it is also in Settings under Workout.
+
+## I cannot read the screen from where I lie. How do I know the setup is right?
+
+Listen for it. After you press Start, the voice coach says what the setup card says: whether it can see you, and the one thing to fix — move closer, move back, tilt the phone. When it is happy you hear the countdown, and the count starts on "Go". If you hear nothing at all, check that the voice coach is on in Settings and your media volume is up.
 
 ## Do I have to look at the camera?
 
