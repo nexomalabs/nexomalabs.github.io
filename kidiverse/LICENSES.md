@@ -1,6 +1,6 @@
 # Open-source licences
 
-*The open-source software Kidiverse is built with, and the licences it is shared under. For Kidiverse 2.0.1.*
+*The open-source software Kidiverse is built with, and the licences it is shared under. For Kidiverse 2.0.0.*
 
 Kidiverse is built with 573 open-source components. Thank you to the people who make them. Each is listed below with its copyright notice, grouped by licence, and the text of each licence follows the lists.
 
