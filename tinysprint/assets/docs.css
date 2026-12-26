@@ -1,0 +1,120 @@
+/* Tiny Sprint document pages (privacy, terms, contact, FAQ, about).
+   Colours mirror app/components/colorThemes.ts and the app icon in the app repo.
+   Follows the reader's light or dark setting, like the app.
+   Used by tools/build_docs.py because this file exists. See tools/README.md. */
+
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --navy: #141B6B;
+  --sun: #FFB545;
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --line: #E4E7EC;
+  --text: #101828;
+  --muted: #565F73;
+  --accent: #2F5FCF;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shell: min(1120px, 100% - 3rem);
+  --reading: min(42rem, 100% - 3rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1115;
+    --surface: #181B21;
+    --line: #2C3139;
+    --text: #F3F5F7;
+    --muted: #A9B1BC;
+    --accent: #7AA8FF;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.65 var(--font);
+}
+.shell { width: var(--shell); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+
+/* Header */
+.nav { background: var(--navy); color: #fff; }
+.nav-in { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem; padding: .75rem 0; }
+.brand {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 44px; margin-right: auto;
+  color: inherit; text-decoration: none; font-weight: 700; font-size: 1.125rem;
+}
+.brand svg { width: 32px; height: 32px; flex: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: #D5DCFF; text-decoration: none; font-size: 1rem;
+}
+.nav-links a:hover { color: #fff; text-decoration: underline; }
+.nav-links a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px var(--sun); }
+.nav .btn { display: none; }
+
+/* Page */
+.doc-main { padding: 3.5rem 0 5rem; }
+.doc { width: var(--reading); margin-inline: auto; }
+.doc-breadcrumb, .eyebrow { display: none; }
+.doc h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; }
+/* Privacy and terms state their own version and dates; the other pages need none. */
+.doc-dates { display: none; }
+.doc-rule { display: none; }
+
+.doc-body { margin-top: 1.25rem; }
+.doc-body > p:first-child { font-size: 1.25rem; line-height: 1.5; color: var(--muted); }
+.doc-body > p:first-child em { font-style: normal; }
+.doc-body p, .doc-body ul, .doc-body ol { margin: 0 0 1rem; }
+.doc-body h2 { margin: 2.75rem 0 .75rem; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.012em; font-weight: 700; }
+.doc-body h3 { margin: 1.75rem 0 .35rem; font-size: 1.125rem; line-height: 1.4; font-weight: 700; }
+.doc-body h2 + h3 { margin-top: 0; }
+.doc-body ul, .doc-body ol { padding-left: 1.25rem; }
+.doc-body li { margin-bottom: .5rem; }
+.doc-body li::marker { color: var(--accent); }
+.doc-body a { overflow-wrap: anywhere; }
+.doc-body hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
+.doc-image { margin: 2rem 0 !important; padding: 2.25rem; background: #05070F; border-radius: 20px; }
+.doc-image img { display: block; width: min(100%, 22rem); height: auto; margin-inline: auto; }
+
+.doc-table-wrap { margin: 0 0 1.25rem; overflow-x: auto; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.doc-table th, .doc-table td { padding: .8rem 1rem .8rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.doc-table th { font-weight: 700; }
+.doc-table td:last-child { color: var(--muted); }
+
+.doc-contact { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.doc-contact h2 { margin: 0 0 .25rem; font-size: 1.125rem; }
+.doc-contact p { margin: 0; color: var(--muted); }
+.doc-siblings { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1rem; }
+.doc-siblings .btn { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Footer */
+.foot { background: var(--surface); border-top: 1px solid var(--line); padding: 2.5rem 0; }
+.foot-in { display: grid; gap: 2rem; grid-template-columns: 1.6fr 1fr 1fr; }
+.foot .brand { min-height: 0; }
+.foot .blurb { max-width: 24rem; margin: .75rem 0 0; color: var(--muted); }
+.foot h4 { margin: 0 0 .35rem; font-size: 1rem; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.foot li a:hover { color: var(--accent); text-decoration: underline; }
+.foot-btm { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; margin-top: 2rem; color: var(--muted); font-size: .9375rem; }
+
+@media (max-width: 720px) {
+  :root { --shell: calc(100% - 2.5rem); --reading: calc(100% - 2.5rem); }
+  .doc-main { padding: 2.25rem 0 3.5rem; }
+  .foot-in { grid-template-columns: 1fr; }
+}

@@ -39,6 +39,7 @@ DOC_TYPES = [
     ("DATA-DELETION.md", "data-deletion.html", "Data Deletion", "Data deletion"),
     ("LEGAL.md", "legal.html", "Legal Notice", "Legal notice"),
     ("LICENSES.md", "licenses.html", "Open-Source Licences", "Licences"),
+    ("ABOUT.md", "about.html", "About Us", "About"),
 ]
 
 # An app must publish at least these; the other DOC_TYPES are optional and are
@@ -78,6 +79,8 @@ LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 # <https://example.com> autolinks, matched after HTML escaping.
 AUTOLINK = re.compile(r"&lt;(https?://[^\s&<>]+)&gt;")
 # The domain may not end on a dot - that is the sentence's full stop.
+# An image alone on its line, e.g. the company logo on an About page.
+IMAGE_LINE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
 AUTO_EMAIL = re.compile(r"(?<![\w@.>\"/])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)(?![\w@.<])")
 
 
@@ -160,6 +163,13 @@ def markdown_to_html(text: str) -> tuple[str, str | None]:
 
         if stripped in ("---", "***", "___"):
             out.append("<hr />")
+            i += 1
+            continue
+
+        image = IMAGE_LINE.match(stripped)
+        if image:
+            alt, src = (html.escape(part, quote=True) for part in image.groups())
+            out.append(f'<p class="doc-image"><img src="{src}" alt="{alt}" /></p>')
             i += 1
             continue
 
@@ -266,7 +276,7 @@ def head(
   <meta name="description" content="{html.escape(description, quote=True)}" />
   <meta name="author" content="Nexoma Labs LLC" />
   <meta name="robots" content="index,follow" />
-  <meta name="theme-color" content="#07090B" />
+  <meta name="theme-color" content="{html.escape(app.get('theme_color', '#07090B'), quote=True)}" />
   <meta property="og:title" content="{html.escape(title, quote=True)}" />
   <meta property="og:description" content="{html.escape(description, quote=True)}" />
   <meta property="og:type" content="article" />
@@ -520,6 +530,7 @@ DOC_BLURBS = {
     "DATA-DELETION.md": "How to delete your account and everything attached to it.",
     "LEGAL.md": "Who publishes the app, and how to reach them.",
     "LICENSES.md": "The open-source software the app is built with, and its licences.",
+    "ABOUT.md": "Who makes the app, and why.",
 }
 
 
