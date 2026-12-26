@@ -1016,9 +1016,8 @@ h1 {
   border-radius: 22%;
 }
 
-/* A 3D book with a transparent background: no rounding, it would clip the corners. */
 .product-logo.product-cover {
   width: auto;
-  height: 96px;
-  border-radius: 0;
+  height: 64px;
+  border-radius: 3px;
 }
