@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raise a Star | Family tasks and rewards</title>
+<meta name="description" content="A family task board. Tasks earn stars, stars earn rewards, and the first to finish gets to the sun. No account, no ads, no tracking.">
+<meta name="author" content="Nexoma Labs LLC">
+<meta name="theme-color" content="#0A1450">
+<link rel="canonical" href="https://www.nexomalabs.com/raiseastar/">
+<link rel="icon" href="assets/icon-180.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/grandstander-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/board-text-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nexomalabs.com/raiseastar/">
+<meta property="og:site_name" content="Raise a Star">
+<meta property="og:title" content="Raise a Star: family tasks and rewards">
+<meta property="og:description" content="Tasks earn stars, stars earn rewards, and the first to finish gets to the sun.">
+<meta property="og:image" content="https://www.nexomalabs.com/raiseastar/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Colors and type come from the app: src/theme/themes.ts (Sunrise) and src/theme/type.ts. */
+@font-face{font-family:"Grandstander";src:url("assets/fonts/grandstander-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Grandstander";src:url("assets/fonts/grandstander-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Board Text";src:url("assets/fonts/board-text-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Board Text";src:url("assets/fonts/board-text-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --page:#E3EFFF;--surface:#fff;--ink:#14245C;--soft:#465589;--line:#C6D8F5;--accent:#1B5FEA;
+  --night:#0A1450;--nav:#0C1759;--on-nav:#C9D6FF;--star:#FFB52E;--gold:#FFD15C;
+  --display:"Grandstander","Trebuchet MS",sans-serif;
+  --shell:min(1160px,100% - 3rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.125rem/1.6 "Board Text","Trebuchet MS",sans-serif}
+.shell{width:var(--shell);margin-inline:auto}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+h1,h2{font-weight:800;line-height:1.08}
+h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+h3{font-weight:700;font-size:1.5rem;line-height:1.2}
+a{color:var(--accent);text-underline-offset:.18em}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:4px solid var(--star);outline-offset:3px;border-radius:10px}
+.lede{margin-top:1rem;max-width:36rem;color:var(--soft)}
+
+/* The day: the sky brightens and the sun comes up as tasks get done. --p goes from 0 to 1. */
+.day{--p:.25;position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0A1450,#1B2C8F 54%,#5A4BB8 64%,#F08A6B 73%)}
+.day::before{content:"";position:absolute;inset:0;background:linear-gradient(#0F3FAE,#2465D6 54%,#79B4F2 65%,#FFE3A6 73%);opacity:var(--p);transition:opacity .9s ease}
+.land{position:absolute;inset:auto 0 0;width:100%;height:62%}
+.sun{position:absolute;left:79%;top:69%;width:clamp(130px,17vw,240px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#FFE66B,#FFB52E);box-shadow:0 0 0 1.5vw #ffb84d59,0 0 0 3.6vw #ff9a4d33;transform:translate(-50%,calc(-22% - 38%*var(--p)));transition:transform .9s ease}
+.star{position:absolute;left:var(--x,24.4%);top:calc(38% + .62*var(--y,85.3%));width:clamp(74px,9.5vw,138px);transform:translate(-50%,-92%) scale(calc(1 - .42*var(--p)));transform-origin:50% 92%;transition:left .9s ease,top .9s ease,transform .9s ease}
+.star svg{display:block;width:100%;height:auto;overflow:visible}
+.top{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.75rem;padding:1rem 0}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top .home{margin-right:auto;gap:.7rem;font:800 1.375rem/1 var(--display)}
+.intro{position:relative;z-index:2;max-width:62rem;padding-top:clamp(1.5rem,5vh,3.5rem);min-height:clamp(560px,74vh,720px)}
+.intro h1{font-size:clamp(2.7rem,5vw,4.5rem)}
+.intro h1 span{display:block}
+.intro p{text-wrap:pretty;margin-top:1.1rem;max-width:31rem;font-size:1.25rem;line-height:1.5}
+.intro .soon{font-weight:700;color:var(--gold)}
+
+/* The list under the hills, as it looks in the app. */
+/* The overlap hides a hairline between the hills and the list. */
+.board{position:relative;margin-top:-1px;background:var(--nav);color:#fff;padding:1.75rem 0 2.5rem}
+.say{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 2rem}
+.say p{font:700 1.375rem/1.3 var(--display)}
+.say .count{color:var(--gold)}
+.tasks{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.tasks button{width:100%;height:100%;min-height:5.25rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;padding:.9rem 1rem;border:0;border-bottom:5px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);font:inherit;line-height:1.25;text-align:left;cursor:pointer;transition:background-color .2s}
+.tasks button:active{transform:translateY(2px)}
+.tasks i{font-style:normal;font-size:1.75rem}
+.tasks small{display:block;margin-top:.2rem;color:#B96A00;font-size:.95rem;letter-spacing:.06em}
+.tasks .tick{width:2.1rem;height:2.1rem;border-radius:50%;border:3px solid var(--star);background:#FFF6E3}
+.tasks .tick path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .25s}
+.tasks [aria-pressed=true]{background:#FFA235;border-bottom-color:#D97A0B}
+.tasks [aria-pressed=true] small{color:#5C3300}
+.tasks [aria-pressed=true] .tick{background:#8A4B00;border-color:#fff}
+.tasks [aria-pressed=true] .tick path{stroke-dashoffset:0}
+
+section{padding-top:clamp(4.5rem,9vw,7.5rem)}
+.tablet{margin-top:2.5rem;border:12px solid var(--night);border-radius:34px;overflow:hidden}
+.climb{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(1.5rem,5vw,4.5rem);margin-top:3rem;align-items:start}
+.climb img{width:min(100%,300px);border:9px solid var(--night);border-radius:38px}
+.climb h3{margin-top:1.4rem}
+.climb p{margin-top:.4rem;color:var(--soft)}
+.climb>:nth-child(1){margin-top:9rem}
+.climb>:nth-child(2){margin-top:4.5rem}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem 4.5rem;margin-top:2.75rem}
+.rules dt{font:700 1.375rem/1.25 var(--display)}
+.rules dd{margin-top:.35rem;color:var(--soft)}
+.private{margin-top:clamp(4.5rem,9vw,7.5rem);padding:clamp(3.5rem,8vw,6rem) 0;background:var(--nav);color:#fff}
+.private p{margin-top:1.1rem;max-width:40rem;font-size:1.25rem;color:var(--on-nav)}
+.private a{color:var(--gold)}
+footer{padding:3rem 0 3.5rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between;align-items:center}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.maker{gap:.8rem;color:inherit;text-decoration:none}
+.maker:hover{text-decoration:underline}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.legal{margin-top:1rem;color:var(--soft);font-size:1rem}
+
+@media (max-width:900px){
+  .tasks{grid-template-columns:1fr 1fr}
+  .climb{grid-template-columns:1fr;gap:3.5rem}
+  .climb>:nth-child(n){margin-top:0}
+  .climb img{width:min(100%,270px)}
+}
+@media (max-width:640px){
+  :root{--shell:calc(100% - 2.5rem)}
+  .top{gap:0 1.25rem}
+  .top .home{width:100%}
+  .intro{min-height:690px;padding-top:1rem}
+  .intro p{font-size:1.125rem}
+  .tasks button{grid-template-columns:1fr auto;padding:.8rem}
+  .tasks i{grid-column:1/-1;font-size:1.5rem;line-height:1}
+  .tablet{border-width:7px;border-radius:20px}
+  .rules{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,.day::before{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="day" id="day">
+  <div class="sun"></div>
+  <svg class="land" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B4FD0"/><stop offset="1" stop-color="#1A2F96"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3BB0"/><stop offset="1" stop-color="#0C1759"/></linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB52E"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
+    </defs>
+    <path d="M0 292C110 262 190 300 300 296S520 262 640 262S860 238 1000 268V500H0Z" fill="url(#far)"/>
+    <path d="M0 352C160 312 270 356 420 330S700 262 800 247S940 282 1000 300V500H0Z" fill="url(#mid)"/>
+    <path d="M-45 432.5L-24 438.2L-4 442.8L15 446.5L34 449.1L53 450.6L70 451.1L88 450.5L104 448.9L120 446.3L136 442.9L151 438.6L166 433.6L180 427.9L194 421.8L209 415.3L223 408.7L237 402.0L252 395.6L267 389.5L282 383.9L298 378.8L315 374.4L332 370.7L350 367.5L368 364.8L387 362.6L406 360.7L426 358.9L446 357.2L467 355.4L488 353.4L509 351.1L530 348.3L550 345.0L571 341.2L591 336.7L611 331.5L630 325.8L648 319.4L666 312.4L683 304.9L700 297.0L716 288.8L731 280.3L746 271.7L761 263.1L775 254.6L789 246.3L791 249.7L777 259.3L763 269.1L749 279.1L734 289.2L719 299.2L703 309.0L687 318.6L670 327.7L652 336.5L634 344.6L614 352.2L594 359.1L574 365.4L553 371.1L532 376.1L511 380.6L490 384.6L469 388.3L449 391.7L429 395.1L409 398.4L390 401.9L372 405.6L354 409.7L338 414.1L322 419.0L307 424.4L292 430.3L278 436.7L264 443.6L251 451.0L237 458.8L223 466.8L209 475.1L195 483.4L180 491.5L164 499.2L147 506.3L130 512.6L112 517.9L93 521.9L73 524.7L52 526.2L31 526.3L10 525.1L-12 522.7L-34 519.3L-55 515.3Z" fill="url(#road)"/>
+  </svg>
+  <div class="star" id="star">
+    <svg viewBox="0 0 120 122" aria-hidden="true">
+      <g stroke-linecap="round" stroke-width="15" stroke="#FFA82B"><path d="M48 92L41 110"/><path d="M73 92L82 109"/></g>
+      <g stroke-linecap="round" stroke-width="13" stroke="#FFC936"><path d="M24 66L10 76"/><path d="M96 66L111 72"/></g>
+      <path d="M60 12L73 42L104 45L81 66L88 96L60 81L32 96L39 66L16 45L47 42Z" fill="#FFDD3C" stroke="#FFDD3C" stroke-width="16" stroke-linejoin="round"/>
+      <circle cx="48" cy="54" r="4.600" fill="#0A1450"/><circle cx="73" cy="53" r="4.600" fill="#0A1450"/>
+      <path d="M53 63Q61 72 69 62" fill="none" stroke="#0A1450" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="41" cy="65" r="5.500" fill="#FF9163"/><circle cx="80" cy="63" r="5.500" fill="#FF9163"/>
+    </svg>
+  </div>
+  <header class="shell top">
+    <a class="home" href="./"><img src="assets/icon-180.png" width="46" height="46" alt="">Raise a Star</a>
+    <a href="faq">Questions</a>
+    <a href="support">Contact us</a>
+    <a href="about">About us</a>
+  </header>
+  <div class="shell">
+    <div class="intro">
+      <h1>Raise a star, <span>one small task at a time</span></h1>
+      <p>Everyone’s day on one board. Kids tick off their tasks, race to the sun and trade their stars for rewards you choose.</p>
+      <p class="soon">Coming soon to iPhone, iPad and Android.</p>
+    </div>
+  </div>
+</div>
+
+<div class="board" role="group" aria-label="Try the board">
+  <div class="shell">
+    <div class="say">
+      <p id="line" aria-live="polite">Tick a task and watch the star.</p>
+      <p class="count"><span id="count">1</span> <span id="unit">star</span> earned</p>
+    </div>
+    <ul class="tasks" id="tasks">
+      <li><button type="button" aria-pressed="true" data-stars="1"><i aria-hidden="true">🪥</i><span>Brush teeth<small aria-label="1 star">★</small></span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button type="button" aria-pressed="false" data-stars="2"><i aria-hidden="true">🛏️</i><span>Make the bed<small aria-label="2 stars">★★</small></span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button type="button" aria-pressed="false" data-stars="3"><i aria-hidden="true">📚</i><span>Do homework<small aria-label="3 stars">★★★</small></span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><button type="button" aria-pressed="false" data-stars="2"><i aria-hidden="true">💛</i><span>Do something kind<small aria-label="2 stars">★★</small></span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <div class="shell">
+    <h2>One board the whole family can see</h2>
+    <p class="lede">Leave it open on a tablet in the kitchen, or keep it on your phone. Each kid has a column, an animal and a list that fits their age.</p>
+    <div class="tablet"><img src="assets/ipad-today.webp" width="1600" height="1200" loading="lazy" alt="The board on an iPad. Four kids each have a column of tasks, and their animals are on the road to the sunrise."></div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>A little race, and a fair one</h2>
+    <div class="climb">
+      <div>
+        <img src="assets/phone-party.webp" width="600" height="1304" loading="lazy" alt="A celebration: Zoe got to the sun first.">
+        <h3>First to the sun</h3>
+        <p>The first to finish their list gets the day’s medal and a few bonus stars.</p>
+      </div>
+      <div>
+        <img src="assets/phone-week.webp" width="600" height="1304" loading="lazy" alt="The weekly climb: animals on a mountain path below a trophy.">
+        <h3>The weekly climb</h3>
+        <p>Everyone climbs by the share of their own tasks, so the youngest can win too. Or set a goal that everyone can reach.</p>
+      </div>
+      <div>
+        <img src="assets/phone-rewards.webp" width="600" height="1304" loading="lazy" alt="Star jars, and rewards such as picking the movie for 20 stars.">
+        <h3>Stars become rewards</h3>
+        <p>Pick the movie, choose dinner, stay up a bit later. You decide what stars can buy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <h2>You set the rules</h2>
+    <dl class="rules">
+      <div><dt>Start in a few minutes</dt><dd>Choose a starter list for ages 3 to 6, 7 to 9, 10 to 13 or 14 to 17, then change anything you like.</dd></div>
+      <div><dt>Gentle reminders</dt><dd>They only mention what is still to do, so nobody is nagged about something they have finished.</dd></div>
+      <div><dt>A side for grown-ups</dt><dd>An optional PIN keeps tasks, rewards and stars in your hands.</dd></div>
+      <div><dt>Five worlds to choose from</dt><dd>Each theme has its own look, goal and sounds. Let the kids pick.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="private">
+  <div class="shell">
+    <h2>Your kids’ names never leave your device</h2>
+    <p>There is no account, no ads and no tracking. The app works without the internet, and we never receive what you type.</p>
+    <p><a href="privacy">Read the privacy policy</a></p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="foot">
+      <a class="maker" href="https://www.nexomalabs.com/"><img src="../assets/logo.svg" width="36" height="36" alt="">Made by Nexoma Labs LLC</a>
+      <nav aria-label="Documents">
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a href="faq">Questions</a>
+        <a href="support">Contact us</a>
+        <a href="about">About us</a>
+        <a href="licenses">Licenses</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 Nexoma Labs LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// The page shows one task done without JavaScript too.
+(function () {
+  var STEPS = [[10.8,96.7],[15.7,93.8],[20.2,89.7],[24.4,85.3],[28.7,81.4],[35.2,77.7],[40.8,75.9],[46.8,74.4],[53.1,72.4],[59.3,69.6],[65.0,65.6],[70.2,60.6]]; // where the star stands along the road, in percent
+  var day = document.getElementById('day'), star = document.getElementById('star');
+  var buttons = [].slice.call(document.querySelectorAll('#tasks button'));
+  var done = function (b) { return b.getAttribute('aria-pressed') === 'true'; };
+  function draw() {
+    var ticked = buttons.filter(done), left = buttons.length - ticked.length;
+    var p = ticked.length / buttons.length, at = STEPS[Math.round(p * (STEPS.length - 1))];
+    var stars = ticked.reduce(function (sum, b) { return sum + +b.dataset.stars; }, 0);
+    day.style.setProperty('--p', p);
+    star.style.setProperty('--x', at[0] + '%');
+    star.style.setProperty('--y', at[1] + '%');
+    document.getElementById('count').textContent = stars;
+    document.getElementById('unit').textContent = stars === 1 ? 'star' : 'stars';
+    return left;
+  }
+  draw();
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-pressed', String(!done(b)));
+      var left = draw();
+      document.getElementById('line').textContent = left === 0 ? 'All done. First to the sun!' : left + ' more to go';
+    });
+  });
+})();
+</script>
+</body>
+</html>
