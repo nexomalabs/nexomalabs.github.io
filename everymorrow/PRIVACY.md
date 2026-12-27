@@ -2,7 +2,7 @@
 
 *Everymorrow keeps your habits on your phone. We never receive them.*
 
-**Version 1.0. Effective December 26, 2026. Last updated December 26, 2026.**
+**Version 1.1. Effective December 26, 2026. Last updated December 26, 2026.**
 
 ## The short version
 
@@ -69,7 +69,7 @@ Laws such as the GDPR, the UK GDPR and US state privacy laws may give you the ri
 
 ## This website
 
-Links in the app open these pages in your browser. The Everymorrow pages set no cookies and run no analytics. They are hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security, under its own [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Links in the app open these pages in your browser. The Everymorrow pages set no cookies and run no analytics. They are hosted on GitHub Pages and delivered through Cloudflare. Both may log visitors' IP addresses for security, under the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Changes
 
