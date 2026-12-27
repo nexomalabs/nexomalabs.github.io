@@ -56,6 +56,15 @@ These are not style preferences. Breaking them has caused real problems before.
 
 ---
 
+## Step 0 — Check the name
+
+Before anything else, confirm the app's name has been checked against the Apple App Store, Google
+Play, USPTO and the web: run `python tools/check_name.py "<name>"` in the website repo and read
+"Before naming a new app" in its `tools/README.md`. If a live product in software already uses the
+name, stop and tell me before writing any document or creating the `<slug>/` folder.
+
+---
+
 ## Step 1 — Establish the facts from the code
 
 Do this before writing a single sentence. Report what you find.

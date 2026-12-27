@@ -45,6 +45,29 @@ git commit -m "Update Hundy privacy policy"
 
 ---
 
+## Before naming a new app: check the name
+
+Do this **before** the name goes into a repository, a bundle id or a page here:
+
+```bash
+python tools/check_name.py "Everymorrow"
+```
+
+It searches the Apple App Store (several countries), Google Play, the USPTO trademark database
+(Trademark Search, which replaced TESS in 2023) and the obvious web domains, in a few seconds. It
+first searches USPTO for a mark that is known to exist, so an empty result means "none found" and
+not "the search is broken".
+
+Then read the results, because the script only finds matching words:
+
+1. Open any live website it lists. A product in software with the same name is a conflict even if it
+   has no trademark registration and no store listing.
+2. Search the web for the name in quotes.
+3. Look for live USPTO marks that sound alike in classes 9 and 42 (software).
+4. Write the date, the results and the decision in the app's own repository.
+
+This is a first screen, not legal clearance. Get a trademark lawyer's view before a launch.
+
 ## Starting a new app from scratch
 
 `.github/prompts/app-store-documents.prompt.md` is a reusable prompt to run
@@ -98,6 +121,7 @@ hundy/
 ├─ faq.html        GENERATED  only if FAQ.md exists
 ├─ legal.html      GENERATED  only if LEGAL.md exists (a legal notice / Impressum)
 ├─ licenses.html   GENERATED  only if LICENSES.md exists (open-source licences)
+├─ about.html      GENERATED  only if ABOUT.md exists (who makes the app)
 ├─ index.html      GENERATED  unless you wrote your own — see below
 └─ assets/         YOURS      anything else in the folder is left alone
 ```
@@ -151,6 +175,7 @@ The classes the generator emits, and which a theme therefore needs to style:
 | `.doc-main`, `.doc`, `.doc-breadcrumb`, `.eyebrow`, `.doc-dates`, `.doc-rule` | Page frame |
 | `.doc-body` and the elements inside it | Rendered Markdown |
 | `.doc-table-wrap`, `.doc-table` | Pipe tables |
+| `.doc-image` | An image on its own line |
 | `.doc-contact`, `.doc-siblings` | Contact panel, related-document buttons |
 | `.btn`, `.btn-sm`, `.btn-secondary`, `.btn-ghost` | Buttons |
 | `.doc-card-grid`, `.doc-card`, `.card-label`, `.lead` | Generated app index |
@@ -193,6 +218,7 @@ Optional keys:
 | --- | --- | --- |
 | `footer_note` | Bottom-right small print, themed pages only | `"Hundy is a training tool, not a medical device."` |
 | `icon` | Tab icon and header/footer brand mark, themed pages only; a path inside the app directory, in place of `brand.svg` and `favicon.svg` | `"assets/fitly-app-icon.png"` |
+| `theme_color` | Browser toolbar colour, themed pages only; defaults to `#07090B` | `"#141B6B"` |
 
 Dates are free text and are printed verbatim — they are not parsed, so keep the
 format consistent by hand. They are **not** read from the Markdown; the
@@ -246,6 +272,7 @@ The renderer implements the subset these documents actually use:
 | Tables | GitHub pipe tables, header row plus `|---|` separator |
 | Blockquote | `> quoted` |
 | Rule | `---` |
+| Image | `![alt](path.svg)`, alone on its own line |
 
 Notes:
 
@@ -265,7 +292,7 @@ and wrongly* rather than being left alone. Verified behaviour:
 | You write | You get | |
 | --- | --- | --- |
 | `- a`<br>`  - nested` | Both items flattened to one level | **silent data loss** |
-| `![alt](photo.png)` | `!` followed by a text link | mangled |
+| `text ![alt](photo.png)` (image inside a sentence) | `!` followed by a text link | mangled |
 | ` ```code fence``` ` | Backticks and `<code>` tags interleaved | mangled |
 | `[label][ref]` | Literal `[label][ref]` | harmless |
 | `Text[^1]` | Literal `[^1]` | harmless |

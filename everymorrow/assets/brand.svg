@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="ts-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#141B6B"/></linearGradient>
+<linearGradient id="ts-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFB545"/></linearGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#ts-sky)" rx="228"/><g transform="translate(512 512) scale(1.06) rotate(-35) translate(-504 -512)">
+<circle cx="640" cy="512" r="184" fill="url(#ts-sun)"/>
+<g stroke="#fff" stroke-width="68" stroke-linecap="round"><path d="M318 392H398"/><path d="M190 512H362"/><path d="M318 632H398"/></g>
+</g>
+</svg>

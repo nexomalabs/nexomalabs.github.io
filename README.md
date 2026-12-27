@@ -54,6 +54,7 @@ No frameworks, no build pipeline, no runtime dependencies.
 │  └─ favicon.svg           the N mark on a dark plate
 ├─ tools/
 │  ├─ build_docs.py          Markdown -> HTML generator (stdlib only)
+│  ├─ check_name.py          is an app name taken? run before naming a new app
 │  └─ README.md              how to use the generator
 ├─ hundy/                    one directory per app
 │  ├─ app.json               source: name, tagline, support email, dates
